@@ -184,7 +184,16 @@ export default function UserListTable(props) {
                   } else if (cell.column.Header === "ACTION") {
                     console.log("*****************", row.original["id"]);
                     switch (cell.value) {
-                      case 0: // PENDING
+                       case 0: // NEW CREATED
+                        data = (
+                          <Flex align="center">
+                            <Badge variant="outline" colorScheme="purple">
+                              NEW ACCOUNT
+                            </Badge>
+                          </Flex>
+                        );
+                        break;
+                      case 1: // PENDING
                         data = (
                           <Flex align="center">
                             <Button
@@ -219,7 +228,7 @@ export default function UserListTable(props) {
                         );
                         break;
 
-                      case 1: // APPROVED
+                      case 2: // APPROVED
                         data = (
                           <Flex align="center">
                             <Badge variant="outline" colorScheme="green">
