@@ -40,15 +40,19 @@ export default function Settings() {
    * Get User List
    */
   function fetchUsers() {
-    fetch(`${BACKEND_URL}/getUsers`)
-      .then(response => {
-        return response.json();
-      })
-      .then(data => {
-        console.log("--------- FETECH USER LIST----------");
-        console.log(data.data);
-        setData(data.data);
-      });
+    try {
+      fetch(`${BACKEND_URL}/getUsers`)
+        .then(response => {
+          return response.json();
+        })
+        .then(data => {
+          console.log("--------- FETECH USER LIST----------");
+          console.log(data.data);
+          setData(data.data);
+        });
+    } catch (error) {
+      Notify.error("Faild to fetch data. Please check your connection!");
+    }
   }
 
   /*************************

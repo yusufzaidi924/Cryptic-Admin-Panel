@@ -21,7 +21,9 @@ import {
   useColorModeValue,
   useDisclosure,
   Link,
-  Icon
+  Icon,
+  Image,
+  Box
 } from "@chakra-ui/react";
 // Custom components
 import Card from "components/card/Card";
@@ -37,6 +39,7 @@ import {
   useTable
 } from "react-table";
 import { MdDetails } from "react-icons/md";
+import { BACKEND_URL } from "config";
 
 export default function UserListTable(props) {
   const { columnsData, tableData, onUpdateStatus } = props;
@@ -151,23 +154,32 @@ export default function UserListTable(props) {
                         {cell.value}
                       </Text>
                     );
-                  } else if (cell.column.Header === "SELFIE") {
-                    data = (
-                      <Text color={textColor} fontSize="sm" fontWeight="700">
-                        {cell.value}
-                      </Text>
-                    );
                   } else if (cell.column.Header === "FRONTID") {
                     data = (
-                      <Text color={textColor} fontSize="sm" fontWeight="700">
-                        {cell.value}
-                      </Text>
+                      <Image
+                        borderRadius="md"
+                        boxSize="50px"
+                        objectFit="cover"
+                        src={`${BACKEND_URL}/${cell.value}`}
+                      />
                     );
                   } else if (cell.column.Header === "BACKID") {
                     data = (
-                      <Text color={textColor} fontSize="sm" fontWeight="700">
-                        {cell.value}
-                      </Text>
+                      <Image
+                        borderRadius="md"
+                        boxSize="50px"
+                        objectFit="cover"
+                        src={`${BACKEND_URL}/${cell.value}`}
+                      />
+                    );
+                  } else if (cell.column.Header === "SELFIE") {
+                    data = (
+                      <Image
+                        borderRadius="md"
+                        boxSize="50px"
+                        objectFit="cover"
+                        src={`${BACKEND_URL}/${cell.value}`}
+                      />
                     );
                   } else if (cell.column.Header === "ACTION") {
                     console.log("*****************", row.original["id"]);

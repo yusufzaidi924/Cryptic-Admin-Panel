@@ -12,6 +12,7 @@ import {
 import Card from "components/card/Card.js";
 import IconBox from "components/icons/IconBox";
 import Menu from "components/menu/MainMenu";
+import { BACKEND_URL } from "config";
 import React from "react";
 // Assets
 import { MdOutlineImage } from "react-icons/md";
@@ -30,7 +31,12 @@ export default function Selfie(props) {
       </Text>
 
       {src != null
-        ? <Image src={src} alt="Horizon UI" />
+        ? <Image
+            borderRadius="md"
+            objectFit="contain"
+            src={`${BACKEND_URL}/${src}`}
+            alt="Selfie"
+          />
         : <IconBox
             mx="auto"
             my="auto"

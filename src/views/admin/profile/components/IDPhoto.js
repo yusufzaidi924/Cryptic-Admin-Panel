@@ -5,11 +5,13 @@ import {
   Flex,
   Icon,
   Image,
+  SimpleGrid,
   Text,
   useColorModeValue
 } from "@chakra-ui/react";
 // Custom components
 import Card from "components/card/Card.js";
+import { BACKEND_URL } from "config";
 import React from "react";
 // Assets
 import { MdUpload } from "react-icons/md";
@@ -23,20 +25,30 @@ export default function IDPhoto(props) {
   const textColorSecondary = "gray.400";
   return (
     <Card {...rest} mb="20px" align="center" p="20px">
-      <Flex h="100%" direction={{ base: "column", "2xl": "row" }}>
-        <Card {...rest} mb="20px" align="center">
+      <SimpleGrid columns={2} spacing={10}>
+        <Card>
           <Text color={textColorPrimary} fontWeight="bold" fontSize="2xl">
             FRONT ID
           </Text>
-          <Image src={frontID} alt="Front" />
+          <Image
+            borderRadius="md"
+            objectFit="contain"
+            src={`${BACKEND_URL}/${frontID}`}
+            alt="Front"
+          />
         </Card>
-        <Flex direction="column" pe="44px">
+        <Card>
           <Text color={textColorPrimary} fontWeight="bold" fontSize="2xl">
             BACK ID
           </Text>
-          <Image src={backID} alt="Back" />
-        </Flex>
-      </Flex>
+          <Image
+            borderRadius="md"
+            objectFit="contain"
+            src={`${BACKEND_URL}/${backID}`}
+            alt="Front"
+          />
+        </Card>
+      </SimpleGrid>
     </Card>
   );
 }
