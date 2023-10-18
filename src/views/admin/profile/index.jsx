@@ -21,74 +21,108 @@
 */
 
 // Chakra imports
-import { Box, Grid } from "@chakra-ui/react";
+import { Box, Grid } from '@chakra-ui/react'
 
 // Custom components
-import Banner from "views/admin/profile/components/Banner";
-import General from "views/admin/profile/components/General";
-import Notifications from "views/admin/profile/components/Notifications";
-import Projects from "views/admin/profile/components/Projects";
-import Storage from "views/admin/profile/components/Storage";
-import Upload from "views/admin/profile/components/Upload";
+import Banner from 'views/admin/profile/components/Banner'
+import General from 'views/admin/profile/components/General'
+import Notifications from 'views/admin/profile/components/Notifications'
+import Projects from 'views/admin/profile/components/Projects'
+import Storage from 'views/admin/profile/components/Storage'
+import Upload from 'views/admin/profile/components/Upload'
 
 // Assets
-import banner from "assets/img/auth/banner.png";
-import avatar from "assets/img/avatars/avatar4.png";
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom/cjs/react-router-dom.min";
-import { BACKEND_URL } from "config";
-import Notify from "utils/notify";
-import Selfie from "./components/Selfie";
-import IDPhoto from "./components/IDPhoto";
+import banner from 'assets/img/auth/banner.png'
+import avatar from 'assets/img/avatars/avatar4.png'
+import React, { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom/cjs/react-router-dom.min'
+import { BACKEND_URL } from 'config'
+import Notify from 'utils/notify'
+import Selfie from './components/Selfie'
+import IDPhoto from './components/IDPhoto'
 
-export default function Overview() {
-  const { id } = useParams();
-  const [userData, setUserData] = useState(null);
+export default function Overview () {
+  const { id } = useParams()
+  const [userData, setUserData] = useState(null)
 
   useEffect(() => {
-    fetchUserData();
-  }, []);
+    fetchUserData()
+  }, [])
   const profileAvatar =
-    userData != null && userData.selfie != null ? userData.selfie : avatar;
+    userData != null && userData.selfie != null ? userData.selfie : avatar
 
-  function fetchUserData() {
+  function fetchUserData () {
     fetch(`${BACKEND_URL}/users/${id}`)
       .then(response => {
-        return response.json();
+        return response.json()
       })
       .then(data => {
-        console.log("UPDATE STATUS RES: ", data);
-        setUserData(data.data);
+        console.log('UPDATE STATUS RES: ', data)
+        setUserData(data.data)
       })
       .catch(error => {
-        console.error("Error updating user status:", error);
-        Notify.error(`Error updating user status: ${error}`);
-      });
+        console.error('Error updating user status:', error)
+        Notify.error(`Error updating user status: ${error}`)
+      })
   }
+
+  /*************************
+   * Update User Status
+   */
+  function onUpdateStatus (uid, status) {
+    console.log('=================******===========')
+    console.log(uid)
+    console.log(status)
+    fetch(`${BACKEND_URL}/updateUserStatus/${uid}`, {
+      method: 'PUT', // or 'PATCH'
+      body: JSON.stringify({ status: status }),
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok')
+        }
+        return response.json()
+      })
+      .then(data => {
+        console.log('UPDATE STATUS RES: ', data)
+        fetchUserData()
+        // handle successful response
+        Notify.success('Update user status successfully!')
+      })
+      .catch(error => {
+        console.error('Error updating user status:', error)
+        Notify.error(`Error updating user status: ${error}`)
+      })
+  }
+
   return (
     <>
       {userData ? (
-        <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
+        <Box pt={{ base: '130px', md: '80px', xl: '80px' }}>
           {/* Main Fields */}
           <Grid
-            templateColumns={{ base: "1fr", lg: "1.34fr 1fr 1.62fr" }}
-            templateRows={{ base: "repeat(3, 1fr)", lg: "1fr" }}
-            gap={{ base: "20px", xl: "20px" }}
+            templateColumns={{ base: '1fr', lg: '1.34fr 1fr 1.62fr' }}
+            templateRows={{ base: 'repeat(3, 1fr)', lg: '1fr' }}
+            gap={{ base: '20px', xl: '20px' }}
           >
             <Banner
-              gridArea="1 / 1 / 2 / 2"
+              gridArea='1 / 1 / 2 / 2'
               banner={banner}
               user={userData}
+              onUpdateStatus={onUpdateStatus}
             />
             <Selfie
-              gridArea={{ base: "2 / 1 / 3 / 2", lg: "1 / 2 / 2 / 3" }}
+              gridArea={{ base: '2 / 1 / 3 / 2', lg: '1 / 2 / 2 / 3' }}
               src={userData.selfie}
             />
             <IDPhoto
-              gridArea={{ base: "2 / 1 / 3 / 2", lg: "1 / 3 / 2 / 4" }}
-              minH={{ base: "auto", lg: "420px", "2xl": "365px" }}
-              pe="20px"
-              pb={{ base: "100px", lg: "20px" }}
+              gridArea={{ base: '2 / 1 / 3 / 2', lg: '1 / 3 / 2 / 4' }}
+              minH={{ base: 'auto', lg: '420px', '2xl': '365px' }}
+              pe='20px'
+              pb={{ base: '100px', lg: '20px' }}
               frontID={userData.frontID}
               backID={userData.backID}
             />
@@ -132,8 +166,9 @@ export default function Overview() {
         />
       </Grid> */}
         </Box>
-      ) : (<div></div>)}
+      ) : (
+        <div></div>
+      )}
     </>
-
-  );
+  )
 }
