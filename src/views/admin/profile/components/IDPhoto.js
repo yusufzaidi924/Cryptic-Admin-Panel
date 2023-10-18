@@ -16,6 +16,9 @@ import React from "react";
 // Assets
 import { MdUpload } from "react-icons/md";
 import Dropzone from "views/admin/profile/components/Dropzone";
+import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
+
 
 export default function IDPhoto(props) {
   const { frontID, backID, ...rest } = props;
@@ -30,23 +33,27 @@ export default function IDPhoto(props) {
           <Text color={textColorPrimary} fontWeight="bold" fontSize="2xl">
             FRONT ID
           </Text>
-          <Image
-            borderRadius="md"
-            objectFit="contain"
-            src={`${BACKEND_URL}/${frontID}`}
-            alt="Front"
-          />
+          <Zoom>
+            <Image
+              borderRadius="md"
+              objectFit="contain"
+              src={`${BACKEND_URL}/${frontID}`}
+              alt="Front"
+            />
+          </Zoom>
         </Card>
         <Card>
           <Text color={textColorPrimary} fontWeight="bold" fontSize="2xl">
             BACK ID
           </Text>
-          <Image
-            borderRadius="md"
-            objectFit="contain"
-            src={`${BACKEND_URL}/${backID}`}
-            alt="Front"
-          />
+          <Zoom>
+            <Image
+              borderRadius="md"
+              objectFit="contain"
+              src={`${BACKEND_URL}/${backID}`}
+              alt="Front"
+            />
+          </Zoom>
         </Card>
       </SimpleGrid>
     </Card>

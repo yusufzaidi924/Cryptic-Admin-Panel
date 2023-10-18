@@ -17,6 +17,10 @@ import React from "react";
 // Assets
 import { MdOutlineImage } from "react-icons/md";
 
+import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
+
+
 export default function Selfie(props) {
   const { src } = props;
   // Chakra Color Mode
@@ -31,12 +35,16 @@ export default function Selfie(props) {
       </Text>
 
       {src != null
-        ? <Image
+        ?
+        <Zoom>
+          <Image
             borderRadius="md"
             objectFit="contain"
             src={`${BACKEND_URL}/${src}`}
             alt="Selfie"
           />
+        </Zoom>
+        
         : <IconBox
             mx="auto"
             my="auto"

@@ -67,33 +67,33 @@ export default function Overview() {
   }
   return (
     <>
-    {userData ? (
-<Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
-      {/* Main Fields */}
-      <Grid
-        templateColumns={{ base: "1fr", lg: "1.34fr 1fr 1.62fr" }}
-        templateRows={{ base: "repeat(3, 1fr)", lg: "1fr" }}
-        gap={{ base: "20px", xl: "20px" }}
-      >
-        <Banner
-          gridArea="1 / 1 / 2 / 2"
-          banner={banner}
-          user = {userData}
-        />
-        <Selfie
-          gridArea={{ base: "2 / 1 / 3 / 2", lg: "1 / 2 / 2 / 3" }}
-          src={userData.frontID}
-        />
-        <IDPhoto
-          gridArea={{ base: "2 / 1 / 3 / 2", lg: "1 / 3 / 2 / 4" }}
-          minH={{ base: "auto", lg: "420px", "2xl": "365px" }}
-          pe="20px"
-          pb={{ base: "100px", lg: "20px" }}
-          frontID={userData.frontID}
-          backID={userData.backID}
-        />
-      </Grid>
-      {/* <Grid
+      {userData ? (
+        <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
+          {/* Main Fields */}
+          <Grid
+            templateColumns={{ base: "1fr", lg: "1.34fr 1fr 1.62fr" }}
+            templateRows={{ base: "repeat(3, 1fr)", lg: "1fr" }}
+            gap={{ base: "20px", xl: "20px" }}
+          >
+            <Banner
+              gridArea="1 / 1 / 2 / 2"
+              banner={banner}
+              user={userData}
+            />
+            <Selfie
+              gridArea={{ base: "2 / 1 / 3 / 2", lg: "1 / 2 / 2 / 3" }}
+              src={userData.selfie}
+            />
+            <IDPhoto
+              gridArea={{ base: "2 / 1 / 3 / 2", lg: "1 / 3 / 2 / 4" }}
+              minH={{ base: "auto", lg: "420px", "2xl": "365px" }}
+              pe="20px"
+              pb={{ base: "100px", lg: "20px" }}
+              frontID={userData.frontID}
+              backID={userData.backID}
+            />
+          </Grid>
+          {/* <Grid
         mb='20px'
         templateColumns={{
           base: "1fr",
@@ -131,9 +131,9 @@ export default function Overview() {
           }}
         />
       </Grid> */}
-    </Box>
-    ):(<div></div>)}
+        </Box>
+      ) : (<div></div>)}
     </>
-    
+
   );
 }
