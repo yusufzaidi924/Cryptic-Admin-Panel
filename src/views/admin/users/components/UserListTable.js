@@ -184,6 +184,24 @@ export default function UserListTable(props) {
                   } else if (cell.column.Header === 'ACTION') {
                     console.log('*****************', row.original['id'])
                     switch (cell.value) {
+                      case -1: // DELETED
+                        data = (
+                          <Flex align='center'>
+                            <Badge variant='outline' colorScheme='red'>
+                              DELETED
+                            </Badge>
+                          </Flex>
+                        )
+                        break
+                      case -2: // SUSPENDED
+                        data = (
+                          <Flex align='center'>
+                            <Badge variant='outline' colorScheme='red'>
+                              SUSPENDED
+                            </Badge>
+                          </Flex>
+                        )
+                        break
                       case 0: // NEW CREATED
                         data = (
                           <Flex align='center'>
@@ -211,7 +229,7 @@ export default function UserListTable(props) {
                               colorScheme='red'
                               variant='outline'
                               onClick={() =>
-                                onUpdateStatus(row.original['id'], -1)
+                                onUpdateStatus(row.original['id'], -3)
                               }
                             >
                               REJECT
@@ -220,7 +238,7 @@ export default function UserListTable(props) {
                         )
                         break
 
-                      case -1: // Rejected
+                      case -3: // Rejected
                         data = (
                           <Flex align='center'>
                             <Badge variant='outline' colorScheme='red'>
